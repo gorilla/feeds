@@ -152,7 +152,7 @@ func (a *Atom) AtomFeed() *AtomFeed {
 	feed := &AtomFeed{
 		Xmlns:    ns,
 		Title:    a.Title,
-		Link:     &AtomLink{Href: link.Href, Rel: link.Rel},
+		Link:     &AtomLink{Href: link.Href, Rel: link.Rel, Type: link.Type},
 		Subtitle: a.Description,
 		Id:       link.Href,
 		Updated:  updated,
