@@ -2,6 +2,7 @@ package feeds
 
 import (
 	"bytes"
+	"strings"
 	"testing"
 	"time"
 )
@@ -424,6 +425,26 @@ var jsonOutputSorted = `{
     }
   ]
 }`
+
+func TestAtomFeedLinkMediaType(t *testing.T) {
+	feed := &Feed{
+		Title:   "Example",
+		Updated: time.Date(2026, time.January, 1, 0, 0, 0, 0, time.UTC),
+		Link: &Link{
+			Href: "https://example.com/feed.atom",
+			Rel:  "self",
+			Type: "application/atom+xml",
+		},
+	}
+	output, err := feed.ToAtom()
+	if err != nil {
+		t.Fatal(err)
+	}
+	const want = `<link href="https://example.com/feed.atom" rel="self" type="application/atom+xml"></link>`
+	if !strings.Contains(output, want) {
+		t.Errorf("expected link %s in feed:\n%s", want, output)
+	}
+}
 
 func TestFeedSorted(t *testing.T) {
 	now, err := time.Parse(time.RFC3339, "2013-01-16T21:52:35-05:00")
